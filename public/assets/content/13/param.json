@@ -1,0 +1,14 @@
+{
+  "member": {
+    "name": "Martin McCarthy",
+    "labID": "013",
+    "role": "Graduate Research Assistant",
+    "startYear": "2024",
+    "endYear": "",
+    "link": "https://martin-mccarthy.com",
+    "note": "Me? I've never articulated anything. I'm completely incoherent."
+  },
+  "model": {
+    "modelFile": "airjordan.glb"
+  }
+}

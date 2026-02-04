@@ -1,0 +1,14 @@
+{
+  "member": {
+    "name": "Alexandre Vincent",
+    "labID": "014",
+    "role": "Intern",
+    "startYear": "2024",
+    "endYear": "2024",
+    "link": "https://www.linkedin.com/in/20-100alexandre",
+    "note": "Amerique! Let's do a video!"
+  },
+  "model": {
+    "scale": "0.25 0.25 0.25"
+  }
+}

@@ -1,0 +1,444 @@
+<script src="./scripts/aframe.min.js"></script>
+<script src="./scripts/aframe-ar.js"></script>
+<script src="./scripts/aframe-troika-text.js"></script>
+<script src="./scripts/aframe-particle-system-component.js"></script>
+<script src="./scripts/events.js"></script>
+<script src="./scripts/doormask.js"></script>
+<script src="./scripts/wallhole.js"></script>
+<link rel="stylesheet" href="ar.css">
+
+<body style='margin : 0px; overflow: hidden;'>
+	<!--  Overlay to help smoothly transition to the AR scene -->
+	<div id="overlay"></div>
+	 <!-- Fallback page for camera not found -->
+	 <div id="noCamera" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 2000;">
+		<h1>Camera Not Found</h1>
+		<p>Please ensure your devices' camera is enabled and has the necessary permissions.</p>
+	</div>
+
+	<div class="landscape-popup">
+        <img src='./images/Landscape.png'></img>
+      <p class="landscape-text">Please rotate your device to landscape mode for the best viewing experience</p>
+    </div>
+	<a-scene embedded vr-mode-ui="enabled: false" renderer="antialias: false; logarithmicDepthBuffer:true"
+		arjs="trackingMethod: best; sourceType: webcam; patternRatio: 0.65; debugUIEnabled: false;">
+		<a-assets>
+			<img id="linkIcon" src="./images/externalLink.svg"></img>
+			<img id="pauseIcon" src="./images/pause.svg"></img>
+			<img id="playIcon" src="./images/play.svg"></img>
+			<img id="returnIcon" src="./images/return.svg"></img>
+			<a-mixin id="giant" scale="5 5 5"></a-mixin>
+		</a-assets>
+		
+		<a-marker type="pattern" url="./assets/pattern/logo65.patt" id="centerMarker" smooth="true" smooth-tolerance="0.15" smooth-count="10" smooth-threshold="2">
+			<a-entity scale="1 1 1" position="0 0 0.5">
+
+				</a-plane>
+				<!-- Left Panel -->
+				<a-entity id="left-panel">
+					<a-plane gltf-model="./assets/door/left/DoorV5LeftPanel.glb" position="-0.7 -0.1 -0.25"
+						rotation="90 0 0" scale="0.5 0.5 0.5">
+					</a-plane>
+					<a-plane gltf-model="./assets/door/left/DoorV5LeftPanelFrame.glb" position="-0.7 -0.07 -0.25"
+						rotation="90 0 0" scale="0.5 0.5 0.5">
+					</a-plane>
+					<a-box id="left-line-divider" visible="false" position="-0.77 -0.07 -0.35" scale="0.015 0.05 0.55"
+						rotation="0 90 0" material="color: #1A1A1A; opacity: 1;">
+					</a-box>
+
+					<!-- Buttons -->
+					<a-entity>
+						<a-plane id="frame-ID-1" gltf-model="./assets/door/ButtonFrame.glb" position="-0.95 -0.07 -0.45"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-1" class="clickable" emitevents="true" position="-0.95 -0.07 -0.45"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-1" position="0 0.05 0.01" scale="2 3.33 1" value="001" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-2" gltf-model="./assets/door/ButtonFrame.glb" position="-0.8 -0.07 -0.45"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-2" class="clickable" emitevents="true" position="-0.8 -0.07 -0.45"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-2" position="0 0.05 0.01" scale="2 3.33 1" value="002" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-3" gltf-model="./assets/door/ButtonFrame.glb" position="-0.65 -0.07 -0.45"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-3" class="clickable" emitevents="true" position="-0.65 -0.07 -0.45"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-3" position="0 0.05 0.01" scale="2 3.33 1" value="003" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-4" gltf-model="./assets/door/ButtonFrame.glb" position="0.65 -0.07 -0.45"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-4" class="clickable" emitevents="true" position="0.65 -0.07 -0.45"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-4" position="0 0.05 0.01" scale="2 3.33 1" value="004" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-5" gltf-model="./assets/door/ButtonFrame.glb" position="0.8 -0.07 -0.45"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-5" class="clickable" emitevents="true" position="0.8 -0.07 -0.45"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-5" position="0 0.05 0.01" scale="2 3.33 1" value="005" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-6" gltf-model="./assets/door/ButtonFrame.glb" position="0.95 -0.07 -0.45"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-6" class="clickable" emitevents="true" position="0.95 -0.07 -0.45"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-6" position="0 0.05 0.01" scale="2 3.33 1" value="006" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-7" gltf-model="./assets/door/ButtonFrame.glb" position="-0.95 -0.07 -0.25"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-7" class="clickable" emitevents="true" position="-0.95 -0.07 -0.25"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-7" position="0 0.05 0.01" scale="2 3.33 1" value="007" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-8" gltf-model="./assets/door/ButtonFrame.glb" position="-0.8 -0.07 -0.25"
+							rotation="0 0 0" scale="0.105 0.105 0.105"></a-plane>
+						<a-plane id="ID-8" class="clickable" emitevents="true" position="-0.8 -0.07 -0.25"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-8" position="0 0.05 0.01" scale="2 3.33 1" value="008" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-9" gltf-model="./assets/door/ButtonFrame.glb" position="-0.65 -0.07 -0.25"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-9" class="clickable" emitevents="true" position="-0.65 -0.07 -0.25"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-9" position="0 0.05 0.01" scale="2 3.33 1" value="009" color="black"
+								width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-10" gltf-model="./assets/door/ButtonFrame.glb" position="0.65 -0.07 -0.25"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-10" class="clickable" emitevents="true" position="0.65 -0.07 -0.25"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-10" position="0 0.05 0.01" scale="2 3.33 1" value="010"
+								color="black" width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-11" gltf-model="./assets/door/ButtonFrame.glb" position="0.8 -0.07 -0.25"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-11" class="clickable" emitevents="true" position="0.8 -0.07 -0.25"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-11" position="0 0.05 0.01" scale="2 3.33 1" value="011"
+								color="black" width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="frame-ID-12" gltf-model="./assets/door/ButtonFrame.glb" position="0.95 -0.07 -0.25"
+							rotation="0 0 0" scale="0.105 0.105 0.105">
+						</a-plane>
+						<a-plane id="ID-12" class="clickable" emitevents="true" position="0.95 -0.07 -0.25"
+							scale="0.108 0.108 1" rotation="-90 0 0" material="color: #FFC904; opacity: 0.6;">
+							<a-troika-text id="text-12" position="0 0.05 0.01" scale="2 3.33 1" value="012"
+								color="black" width="2" align="center" wrapCount="15" font-size="0.2"
+								font="./assets/fonts/PixelDigivolveItalic.otf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+
+					<a-entity>
+						<a-plane id="left-arrow-button" gltf-model="./assets/door/left/DoorV5LeftPanelButton.glb"
+							class="" visible="false" emitevents="true" position="-0.515 -0.07 -0.32" rotation="-90 0 0"
+							scale="0.49 0.49 0.49">
+						</a-plane>
+						<a-plane id="left-arrow-container"
+							gltf-model="./assets/door/left/DoorV5LeftPanelArrowContainer.glb" visible="false"
+							position="-0.515 -0.075 -0.25" rotation="90 0 0" scale="0.4 0.4 0.2">
+						</a-plane>
+						<a-plane id="left-arrow" gltf-model="./assets/door/left/DoorV5LeftPanelButtonArrow.glb"
+							visible="false" position="-0.5 -0.06 -0.255" rotation="90 0 0" scale="0.5 0.5 0.2">
+						</a-plane>
+					</a-entity>
+					<a-entity id="previous-page" position="-0.78 -0.07 -0.08" scale="0.2 0.1 0.12">
+						<a-plane id="previous-plane-frame" gltf-model="./assets/door/ButtonFrame.glb" visible="false">
+						</a-plane>
+						<a-plane id="previous-plane" class="" emitevents="true" rotation="-90 0 0"
+							material="color: #FFC904; opacity: 0.5;" visible="false">
+							<a-troika-text id="previous-text" scale="2 3.33 1" position="0 0 0.01" value="Previous Page"
+								color="black" font-size="0.1" max-width="0.2" line-height="1.2" align="center"
+								font="./assets/fonts/JoganSoft-Regular.ttf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+					<a-entity id="menu" position="-0.69 -0.07 -0.015">
+						<a-entity id="left-panel-menu-button" visible="false" class=""
+							gltf-model="./assets/door/left/DoorV5LeftPanelBottomButton.glb" scale="0.4 0.4 0.1"
+							rotation="90 180 0">
+							<a-troika-text id="left-panel-menu-text" scale="1 1 1" rotation="180 0 180"
+								position="0.3 0 -0.1" value="Back to Menu" color="black" font-size="0.17" max-width="2"
+								line-height="1.2" align="center" font="./assets/fonts/JoganSoft-Regular.ttf">
+								<a-image src="#returnIcon" position="0.6 0 0.1" scale="0.1 0.1 0.1" rotation="0 0 0">
+								</a-image>
+							</a-troika-text>
+						</a-entity>
+					</a-entity>
+					<a-entity id="left-panel-labmember-info" position="-0.78 -0.065 -0.5" rotation="-90 0 0"
+						scale="0.1 0.1 0.1">
+						<a-box id="labMemberNumberBox" visible="false" position="0 0 0" scale="1.6 0.7 0.5"
+							rotation="0 0 0" material="color: #191919; opacity: 1;">
+						</a-box>
+						<a-troika-text id="lab-member-number" value="" position="0 0 0.3" color="white" font-size="0.6"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/PixelDigivolveItalic.otf">
+						</a-troika-text> 
+						<a-troika-text id="lab-member-name" value="" position="0 -0.9 0" color="white" font-size="0.6"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/JoganSoft-Regular.ttf">
+						</a-troika-text>
+						<a-troika-text id="lab-member-role" value="" position="0 -2 0" color="white" font-size="0.3"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/JoganSoft-Regular.ttf">
+						</a-troika-text>
+						<a-box id="labMemberYearsBox" visible="false" position="0 -3.2 -0.1" scale="3.7 1.5 0.1"
+							rotation="0 0 0" material="color: #191919; opacity: 1;">
+						</a-box>
+						<a-troika-text id="lab-member-years-active" visible="false"  value="Years Active" position="0 -2.8 0" color="white" font-size="0.35"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/JoganSoft-Regular.ttf">
+						</a-troika-text>
+						<a-troika-text id="lab-member-start-year"  value="" position="-0.9 -3.5 0" color="white" font-size="0.4"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/JoganSoft-Regular.ttf">
+						</a-troika-text>
+						<a-box id="labMemberYearDash" visible="false" position="0 -3.5 0" scale="0.2 0.05 0.05"
+							rotation="0 0 0" material="color: white; opacity: 1;"></a-box>
+						<a-troika-text id="lab-member-end-year" value="" position="1 -3.5 0" color="white" font-size="0.4"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/JoganSoft-Regular.ttf">
+						</a-troika-text>
+					</a-entity>
+					<a-troika-text id="error-text" visible="false" position="-0.75 0 -0.25" rotation="-90 0 0" scale="1 1 1"
+						value="An error has occurred. Please contact VARLAB Adminstrators." color="red" max-width="0.44"
+						line-height="1.2" font-size="0.06" align="center" wrapCount="15" font="./assets/fonts/JoganSoft-Regular.ttf">
+					</a-troika-text>
+				</a-entity>
+
+				<!-- Center Section -->
+				<!-- <a-entity id="fulldoor" visible="true" gltf-model="./assets/door/FullDoor.glb"
+					position="0 -0.02 -0.15" scale="0.58 0.55 0.1" rotation="90 90 -90">
+				</a-entity> -->
+				<a-entity>
+					<a-entity id="doormask" door-mask visible="true" gltf-model="./assets/door/DoorV5Mask.glb"
+						position="-0.1 -0.09 0.46" scale="0.58 0.55 0.1" rotation="90 90 -90">
+					</a-entity>
+					<a-entity id="doorframe" gltf-model="./assets/door/center/DoorV5Frame.glb" position="0 -0.08 -0.18"
+						scale="0.545 0.55 0.55" rotation="-90 -90 90">
+					</a-entity>
+					<a-entity id="doors" position="0.09 0 0">
+						<a-entity id="doorleft" data-raycastable gltf-model="./assets/door/center/DoorV5Left.glb"
+							position="0 -0.06 0.46" scale="0.55 0.55 0.55" rotation="-90 -90 90">
+						</a-entity>
+						<a-entity id="doorright" data-raycastable gltf-model="./assets/door/center/DoorV5Right.glb"
+							position="0 -0.06 0.46" scale="0.55 0.55 0.55" rotation="-90 -90 90">
+						</a-entity>
+					</a-entity>
+
+					<a-entity id="centerEntity" position="0 -2 0" scale="0.2 0.2 0.2" rotation="-90 0 0">
+
+					</a-entity>
+					<a-entity id="room" name="virtualroom" position="0 -5.1 -0.59" scale="1 0.53 2" rotation="-90 0 0"
+						virtual-hole>
+						<a-troika-text id="virtual-room-number" position="-0.3 -1 0.06" value="" color="white"
+							font-size="0.5" align="center" line-height="1" max-width="8"
+							font="./assets/fonts/PixelDigivolveItalic.otf">
+						</a-troika-text>
+						<a-box id="background" position="0 0 0" rotation="90 0 0" scale="4 0.1 4"
+							material="color: black; opacity: 1;">
+						</a-box>
+					</a-entity>
+
+				</a-entity>
+
+				<!-- Right Panel -->
+				<a-entity id="right-panel">
+					<a-entity id="next-page" position="0.8 -0.07 -0.08" scale="0.2 0.1 0.12">
+						<a-plane id="next-plane-frame" gltf-model="./assets/door/ButtonFrame.glb" rotation="0 90 0">
+						</a-plane>
+						<a-plane id="next-plane" class="clickable" emitevents="true" rotation="-90 0 0"
+							material="color: #FFC904; opacity: 0.5;">
+							<a-troika-text id="next-text" position="0 0 0.01" scale="2 3 1" value="Next Page"
+								color="black" font-size="0.1" max-width="0.2" line-height="1.2" align="center"
+								font="./assets/fonts/JoganSoft-Regular.ttf">
+							</a-troika-text>
+						</a-plane>
+					</a-entity>
+					<a-plane id="labMemberInfoPlane" gltf-model="./assets/door/right/DoorV5RightPanel.glb"
+						position="0.7 -0.1 -0.25" rotation="90 0 0" scale="0.5 0.5 0.5" visible="true">
+					</a-plane> 
+					<a-plane gltf-model="./assets/door/right/DoorV5RightPanelFrame.glb" position="0.7 -0.07 -0.25"
+						rotation="90 0 0" scale="0.5 0.5 0.5">
+					</a-plane>
+					<a-plane id="right-arrow-button" gltf-model="./assets/door/right/DoorV5RightPanelButton.glb"
+						class="" visible="false" emitevents="true" position="0.52 -0.07 -0.32" rotation="-90 0 0"
+						scale="0.5 0.5 0.2">
+					</a-plane>
+					<a-plane id="right-arrow-container"
+						gltf-model="./assets/door/right/DoorV5RightPanelArrowContainer.glb" visible="false"
+						position="0.507 -0.07 -0.255" rotation="90 0 0" scale="0.4 0.4 0.2">
+					</a-plane>
+					<a-plane id="right-arrow" gltf-model="./assets/door/right/DoorV5RightPanelButtonArrow.glb"
+						visible="false" position="0.5 -0.06 -0.255" rotation="90 0 0" scale="0.5 0.5 0.2">
+					</a-plane>
+					<a-entity>
+						<a-entity id="top-quotes" visible="false"
+							gltf-model="./assets/door/right/DoorRightPanelQuotes.glb" position="0.6 -0.07 -0.5"
+							rotation="0 180 0" scale="0.08 0.08 0.08">
+						</a-entity>
+						<a-box id="right-note-box" visible="false" position="0.76 -0.07 -0.1" scale="0.015 0.05 0.55"
+							rotation="0 90 0" material="color: #121212; opacity: 1;">
+						</a-box>
+						<a-troika-text id="lab-member-note" value="" position="0.8 -0.06 -0.33" scale="1 1 1"
+							rotation="-90 0 0" color="white" font-size="0.035" align="center" line-height="1"
+							max-width="0.35" font="./assets/fonts/PixelDigivolveItalic.otf">
+						</a-troika-text>
+						<a-entity id="bottom-quotes" visible="false"
+							gltf-model="./assets/door/right/DoorRightPanelQuotes.glb" position="1 -0.07 -0.2"
+							rotation="0 0 0" scale="0.08 0.08 0.08">
+						</a-entity>
+						<a-troika-text id="model-credit" value="" position="0.75 0.01 -0.13" rotation="-90 0 0" color="white" font-size="0.012"
+							align="center" line-height="1" max-width="8" font="./assets/fonts/JoganSoft-Regular.ttf">
+						</a-troika-text>
+					</a-entity>
+					<a-entity id="right-panel-bottom-animation-button" visible="false" class=""
+						gltf-model="./assets/door/right/DoorV5RightPanelBottomButton.glb" position="0.7 -0.07 -0.015"
+						rotation="-90 0 0" scale="0.4 0.4 0.1">
+						<a-troika-text id="right-panel-bottom-animation-button-text" position="0.15 0 0.06"
+							rotation="0 0 0" scale="1 1 1" value="Pause Animation" color="black" font-size="0.14"
+							max-width="1" line-height="1.2" align="center" font="./assets/fonts/JoganSoft-Regular.ttf">
+							<a-image id="right-panel-bottom-animation-button-icon" src="#pauseIcon" position="0.6 0 0.1"
+								scale="0.1 0.1 0.1" rotation="0 0 0">
+							</a-image>
+						</a-troika-text>
+					</a-entity>
+					<a-entity id="right-panel-bottom-link-button" visible="false" class=""
+						gltf-model="./assets/door/right/DoorV5RightPanelBottomButton.glb" position="0.7 -0.07 -0.015"
+						rotation="-90 0 0" scale="0.4 0.4 0.1">
+						<a-troika-text id="right-panel-bottom-link-button-learn-more-text" position="0.15 0 0.06"
+							rotation="0 0 0" scale="1 1 1" value="Learn More" color="black" font-size="0.16"
+							max-width="1" line-height="1.2" align="center" font="./assets/fonts/JoganSoft-Regular.ttf">
+							<a-image src="#linkIcon" position="0.45 0 0.1" scale="0.1 0.1 0.1" rotation="0 0 0">
+							</a-image>
+						</a-troika-text>
+					</a-entity>
+					<a-entity id="right-panel-bottom-left-button" visible="false" class=""
+						gltf-model="./assets/door/right/DoorV5RightPanelBottomButtonLeft.glb" position="0.605 -0.07 -0.015"
+						rotation="-90 0 0" scale="0.4 0.4 0.1">
+						<a-troika-text id="right-panel-bottom-left-button-text" position="0.05 0.07 0.07"
+							rotation="0 0 0" scale="1 1 1" value="Play Animation" color="black" font-size="0.1"
+							max-width="1" line-height="1.2" align="center" font="./assets/fonts/JoganSoft-Regular.ttf">
+							<a-image id="right-panel-bottom-left-button-icon" src="#pauseIcon" position="0 -0.13 0.1"
+								scale="0.1 0.1 0.1" rotation="0 0 0">
+							</a-image>
+						</a-troika-text>
+					</a-entity>
+					<a-entity id="right-panel-bottom-right-button" visible="false" class=""
+						gltf-model="./assets/door/right/DoorV5RightPanelBottomButtonRight.glb" position="0.915 -0.07 -0.014"
+						rotation="90 0 0" scale="0.4 0.4 0.2">
+						<a-troika-text id="right-panel-bottom-right-button-learn-more-text" position="0 -0.07 -0.07"
+							rotation="180 0 0" scale="1 1 1" value="Learn More" color="black" font-size="0.1"
+							max-width="0.5" line-height="1.2" align="center"
+							font="./assets/fonts/JoganSoft-Regular.ttf">
+							<a-image src="#linkIcon" position="0 -0.13 0.1" scale="0.1 0.1 0.1" rotation="0 0 0">
+							</a-image>
+						</a-troika-text>
+					</a-entity>
+				</a-entity>
+				<a-entity id="smoke" rotation="180 0 0" position="0 -2.5 0.3" particle-system="
+              enabled: false;
+              preset: snow;
+              texture: ./assets/effects/smoke4.png;
+              size: 2.5;
+              velocityValue: 0 1 0;
+              velocitySpread: 2 0.5 0;
+              positionSpread: 0.5 0 0.3;
+              accelerationValue: 0 -0.1 0;
+              accelerationSpread: 0 0 0;
+              rotationAngleSpread: 0.1;
+              maxAge: 5;
+              particleCount: 5000;
+              opacity: 0.01;
+              blending: 2;">
+				</a-entity>
+				<a-entity id="rain" rotation="0 0 0" position="0 0 -1" particle-system="
+              enabled: false;
+              preset: snow;
+              texture: ./assets/effects/pi.png;
+              size: 2.5;
+              velocityValue: 0 0 -0.5;
+              velocitySpread: 0 0 1;
+              positionSpread: 3 0 0;
+              accelerationValue: 0 0 -0.1;
+              accelerationSpread: 0 0 0;
+              rotationAngleSpread: 0.1;
+              maxAge: 5;
+              particleCount: 30;
+              opacity: 1;
+              blending: 1;">
+				</a-entity>
+			</a-entity>
+		</a-marker>
+		<a-camera id="camera" position="0 0 0" cursor="fuse: false; rayOrigin:mouse;" raycaster="objects:.clickable"
+			look-controls="enabled: false" click-listener>
+		</a-camera>
+	</a-scene>
+</body>

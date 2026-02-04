@@ -1,0 +1,17 @@
+{
+	"member" :
+	{
+		"name" : "Reese Gallagher",
+		"labID" : "005",
+		"role" : "Graduate Research Assistant",
+		"note" : "Blargonius Maximus"
+	},
+	"model" :
+	{
+		"scale" : "0.4 0.4 0.4",
+		"position" : "0 0 0.4",
+		"animationIndex" : "1"
+	}
+	
+	
+}

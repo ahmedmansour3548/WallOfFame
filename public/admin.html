@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARLAB Wall Of Fame Admin</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="table-container">
+        <h1 class="adminTitle">Wall Of Fame Data</h1>
+        <button class="btn table-add-btn" id="addNewMember">Add New Member</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Lab ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Link</th>
+                    <th>Start Year</th>
+                    <th>End Year</th>
+                    <th>Note</th>
+                    <th>Audio File</th>
+                    <th>Model File</th>
+                    <th>Model Parameters</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="membersTableBody">
+                <!-- Rows added here -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+<!-- Popup form -->
+<div class="form-popup" id="newMemberForm">
+    <form id="new-member" action="/admin/actions/new" enctype="multipart/form-data" method="post">
+        <h2 id="formTitle">Add New Member</h2>
+        <p id="errorText"></p>
+        <div class="form-grid">
+            <div class="input-block">
+                <label for="labID">Lab ID</label>
+                <input required type="text" id="labID" name="labID">
+            </div>
+            <div class="input-block">
+                <label for="name">Name</label>
+                <input required type="text" id="name" name="name">
+            </div>
+            <div class="input-block">
+                <label for="role">Role</label>
+                <input required type="text" id="role" name="role">
+            </div>
+            <div class="input-block">
+                <label for="link">Link</label>
+                <input type="url" id="link" name="link">
+            </div>
+            <div class="input-block">
+                <label for="startYear">Start Year</label>
+                <input required type="number" id="startYear" name="startYear" value="2025">
+            </div>
+            <div class="input-block">
+                <label for="endYear">End Year</label>
+                <input type="number" id="endYear" name="endYear" value="2025">
+            </div>
+            <div class="input-block">
+                <label for="note">Note</label>
+                <textarea id="note" name="note" rows="4"></textarea>
+            </div>
+            <div class="input-block">
+                <label for="modelParams">Model Parameters</label>
+                <textarea id="modelParams" name="modelParams" rows="4"></textarea>
+            </div>
+            <div class="input-block">
+                <label for="audioFile">Audio File</label>
+                <input type="file" id="audioFile" name="audioFile" accept=".mp3,.wav">
+            </div>
+            <div class="input-block">
+                <label for="modelFile">Model File</label>
+                <input type="file" id="modelFile" name="modelFile" accept=".glb,.gltf,.obj">
+            </div>
+        </div>
+        <div class="form-buttons">
+            <button type="button" class="btn" id="closeForm">Cancel</button>
+            <button type="submit" class="btn">Submit</button>
+        </div>
+    </form>
+</div>
+
+    <script src="./scripts/admin.js"></script>
+</body>
+</html>

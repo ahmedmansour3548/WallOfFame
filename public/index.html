@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VARLAB Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="./scripts/aframe.min.js"></script>
+</head>
+<body>
+  <div class="background" onclick="handleBackgroundClick(event)">
+    <div class="contentWrapper">
+      <div class="navLinkContainer">
+        <img src="./images/VARLAB_Logo_Pixel.png" alt="VARLAB Logo">
+        <a href="/app" class="navLink">Start Augmented Reality Experience</a>
+        <div class="buttonContainer">
+          <button onclick="toggleDrawer(event)" class="toggleDrawerButton">Credits</button>
+        </div>
+      </div>
+    </div>
+    <div class="background-images" id="backgroundImages"></div>
+    <div id="backdrop" class="backdrop" style="display: none;"></div>
+    <div id="drawerContainer" class="drawerContainer close" onclick="event.stopPropagation()">
+      <h1>Credits</h1>
+      <p>Project Creation: Ahmed Mansour</p>
+      <p>Programming &amp; Software Design: Ahmed Mansour, Naomi Yoon</p>
+      <p>Mural Design: Abdul Mannan Mohammed, Martin McCarthy</p>
+      <p>Special Thanks: Dr. Ryan McMahan, Dr. Carolina Cruz-Neira, Carsten Neumann, Rae Hanson, Ryan Kendrick</p>
+    </div>
+  </div>
+  <script src="./scripts/home.js"></script>
+</body>
+</html>

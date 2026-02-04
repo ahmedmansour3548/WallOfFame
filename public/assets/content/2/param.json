@@ -1,0 +1,17 @@
+{
+  "member": {
+    "name": "Berk Cetinsaya",
+    "labID": "002",
+    "role": "Graduate Research Assistant",
+    "note": "I didn't believe in the saying 'great loves start with hatred' until I met compute shaders.",
+    "startYear": "2020",
+    "endYear": "2024",
+    "link": "https://berkcetinsaya.com/"
+  },
+  "model": {
+    "modelFile": "berk.glb",
+    "position": "0 0 0",
+    "scale": "0.5 0.5 0.5",
+    "rotate": true
+  }
+}

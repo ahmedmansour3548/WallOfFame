@@ -1,0 +1,15 @@
+{
+  "member": {
+    "name": "Jiapeng Chi",
+    "labID": "008",
+    "role": "Graduate Research Assistant",
+    "startYear": "2020",
+    "endYear": "",
+    "link": "https://jiapengchi.github.io/"
+  },
+  "model": {
+    "position": "0 0 0",
+    "scale": "0.5 0.5 0.5",
+    "rotate": true
+  }
+}

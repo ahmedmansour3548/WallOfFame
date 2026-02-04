@@ -1,0 +1,15 @@
+{
+	"member" :
+	{
+		"name" : "Squidward Tentacles",
+		"labID" : "015",
+		"role" : "Cashier",
+		"note" : "I said, leave me alone."
+	},
+	"model" :
+	{
+		"scale" : "1 1 1"
+	}
+	
+	
+}
